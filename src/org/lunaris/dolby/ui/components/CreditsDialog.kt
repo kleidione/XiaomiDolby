@@ -165,7 +165,7 @@ fun CreditsDialog(
 
     val translationEntries = listOf(
         translation("Spanish (Spain)", t("sm6150-dreams")),
-        translation("Portuguese (Brazil)", t("SMarcosS", "S-Marcos-S")),
+        translation("Portuguese (Brazil)", t("SMarcosS", "S-Marcos-S"), t("Kleidione Freitas", "kleidione")),
         translation("Indonesian", t("Alhaidar Latif", "zylhdrXP")),
         translation("Polish", t("Kacper", "ziomek3120"), t("rehork")),
         translation("Traditional Chinese", t("DenlNister", "nnn950711")),
