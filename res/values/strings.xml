@@ -59,7 +59,7 @@
     <!-- Dolby profiles -->
     <string name="dolby_profile_dynamic">Dynamic</string>
     <string name="dolby_profile_dynamic_summary">Automatically adapts to your audio</string>
-    <string name="dolby_profile_video">Movie/Video</string>
+    <string name="dolby_profile_video">Video</string>
     <string name="dolby_profile_music">Music</string>
     <string name="dolby_profile_game">Game</string>
     <string name="dolby_profile_work">Work</string>
@@ -149,7 +149,7 @@
     <string name="app_profiles_manage">Manage App Profiles</string>
     <string name="app_profiles_default">Default</string>
     <string name="app_profiles_assigned">Assigned: %1$s</string>
-    <string name="app_profiles_headphone_only">Headphone/BT only mode</string>
+    <string name="app_profiles_headphone_only">Headphone BT only mode</string>
     <string name="app_profiles_headphone_only_description">Only switch profiles when earphones or Bluetooth audio devices are connected</string>
     <string name="app_profiles_permission_required">Permission Required</string>
     <string name="app_profiles_permission_required_details">To automatically switch profiles based on the active app, please grant Usage Access permission in the next screen.</string>
