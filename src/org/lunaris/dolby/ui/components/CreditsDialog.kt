@@ -241,7 +241,7 @@ fun CreditsDialog(
                         }
                         Spacer(modifier = Modifier.height(10.dp))
                         Text(
-                            text = "Credits & Contributors",
+                            text = stringResource(R.string.credits_title),
                             style = MaterialTheme.typography.headlineSmallEmphasized,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
@@ -277,7 +277,7 @@ fun CreditsDialog(
                                 )
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Text(
-                                    text = "Thank you to all contributors who made this project possible!",
+                                    text = stringResource(R.string.credits_thanks),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSecondaryContainer
                                 )
@@ -323,7 +323,7 @@ fun CreditsDialog(
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = "View on GitHub",
+                                        text = stringResource(R.string.credits_view_github),
                                         style = MaterialTheme.typography.titleMediumEmphasized,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
@@ -345,7 +345,7 @@ fun CreditsDialog(
 
                     item {
                         Text(
-                            text = "Main Contributors",
+                            text = stringResource(R.string.credits_main_contributors),
                             style = MaterialTheme.typography.titleMediumEmphasized,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(top = 6.dp)
@@ -358,7 +358,7 @@ fun CreditsDialog(
 
                     item {
                         Text(
-                            text = "Translation Contributors",
+                            text = stringResource(R.string.credits_translation_contributors),
                             style = MaterialTheme.typography.titleMediumEmphasized,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(top = 6.dp)
@@ -414,13 +414,13 @@ fun CreditsDialog(
                                     Spacer(modifier = Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "Missing your language?",
+                                            text = stringResource(R.string.credits_missing_language),
                                             style = MaterialTheme.typography.titleMediumEmphasized,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
-                                            text = "Help us make Lunaris Dolby better in your language! Submit or update translations on GitHub.",
+                                            text = stringResource(R.string.credits_missing_language_desc),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.88f)
                                         )
@@ -446,7 +446,7 @@ fun CreditsDialog(
                                     )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "Submit a Pull Request",
+                                        text = stringResource(R.string.credits_submit_pr),
                                         style = MaterialTheme.typography.labelLargeEmphasized
                                     )
                                 }
@@ -478,7 +478,7 @@ fun CreditsDialog(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "And all other contributors",
+                                    text = stringResource(R.string.credits_other_contributors),
                                     style = MaterialTheme.typography.bodyMedium,
                                     fontWeight = FontWeight.Medium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -486,7 +486,7 @@ fun CreditsDialog(
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Check the GitHub repository for the complete list",
+                                    text = stringResource(R.string.credits_check_repo),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center

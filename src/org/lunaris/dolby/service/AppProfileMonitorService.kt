@@ -207,7 +207,7 @@ class AppProfileMonitorService : Service() {
                                     val appName = getAppName(packageName)
                                     ToastHelper.showToast(
                                         this@AppProfileMonitorService,
-                                        "Dolby: $profileName ($appName)"
+                                        getString(R.string.app_profiles_toast_switched, profileName, appName)
                                     )
                                 }
                             } else {

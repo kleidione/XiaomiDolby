@@ -7,6 +7,7 @@
 
 package org.lunaris.dolby.ui.screens
 
+import java.util.Locale
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -384,7 +385,11 @@ private fun ModernEqualizerContent(
         DolbyPageHeading(
             title = stringResource(R.string.dolby_preset),
             subtitle = stringResource(R.string.dolby_equalizer_summary),
-            badgeText = "${state.currentPreset.name} · ${state.bandMode.displayName}",
+            badgeText = stringResource(
+                R.string.eq_badge_preset_mode,
+                state.currentPreset.name,
+                stringResource(state.bandMode.displayNameRes)
+            ),
             badgeIcon = Icons.Rounded.GraphicEq,
         )
 
@@ -445,7 +450,11 @@ private fun ModernEqualizerContent(
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = "This ${state.currentPreset.bandMode.displayName} preset cannot be edited in ${state.bandMode.displayName} mode.",
+                                text = stringResource(
+                                    R.string.eq_preset_band_mismatch,
+                                    stringResource(state.currentPreset.bandMode.displayNameRes),
+                                    stringResource(state.bandMode.displayNameRes)
+                                ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.9f)
                             )
@@ -469,7 +478,7 @@ private fun ModernEqualizerContent(
                         Text(
                             text = stringResource(
                                 R.string.dolby_eq_switch_to_mode,
-                                state.currentPreset.bandMode.displayName
+                                stringResource(state.currentPreset.bandMode.displayNameRes)
                             ),
                             style = MaterialTheme.typography.labelLargeEmphasized
                         )
@@ -1300,7 +1309,7 @@ private fun BandModeTile(
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = mode.displayName,
+                text = stringResource(mode.displayNameRes),
                 style = if (isSelected) {
                     MaterialTheme.typography.labelSmallEmphasized
                 } else {
@@ -1553,7 +1562,7 @@ fun ModernEqualizerBand(
         ) {
             val sign = if (sliderValue > 0.05f) "+" else ""
             Text(
-                text = "$sign%.1f".format(sliderValue + 0f),
+                text = "$sign%.1f".format(Locale.getDefault(), sliderValue + 0f),
                 style = MaterialTheme.typography.labelSmallEmphasized,
                 color = when {
                     !enabled -> MaterialTheme.colorScheme.onSurfaceVariant

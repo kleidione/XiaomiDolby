@@ -7,6 +7,7 @@
 
 package org.lunaris.dolby.ui.components
 
+import java.util.Locale
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
@@ -497,7 +498,7 @@ fun InteractiveFrequencyResponseCurve(
                     shadowElevation = 4.dp
                 ) {
                     Text(
-                        text = "$freqLabel · $sign%.1f dB".format(gainDb + 0f),
+                        text = "$freqLabel · $sign%.1f dB".format(Locale.getDefault(), gainDb + 0f),
                         style = MaterialTheme.typography.labelLargeEmphasized,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                     )

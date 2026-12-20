@@ -41,12 +41,12 @@
     <string name="dolby_spk_virtualizer">Speaker surround virtualizer</string>
     <string name="dolby_hp_virtualizer">Headphone surround virtualizer</string>
     <string name="dolby_volume_leveler">Volume leveler</string>
-    <string name="dolby_bass_enhancer_summary">Enhances low-frequency sounds for deeper bass</string>  
+    <string name="dolby_bass_enhancer_summary">Enhances low-frequency sounds for deeper bass</string>
     <string name="dolby_treble_enhancer_summary">Enhances high-frequency sounds for clearer treble</string>
-    <string name="dolby_dialogue_enhancer_summary">Improves clarity of voices and speech</string>  
-    <string name="dolby_spk_virtualizer_summary">Creates virtual surround sound on speakers</string>  
-    <string name="dolby_hp_virtualizer_summary">Creates virtual surround sound on headphones</string>  
-    <string name="dolby_volume_leveler_summary">Balances volume for a consistent listening experience</string>  
+    <string name="dolby_dialogue_enhancer_summary">Improves clarity of voices and speech</string>
+    <string name="dolby_spk_virtualizer_summary">Creates virtual surround sound on speakers</string>
+    <string name="dolby_hp_virtualizer_summary">Creates virtual surround sound on headphones</string>
+    <string name="dolby_volume_leveler_summary">Balances volume for a consistent listening experience</string>
     <string name="dolby_connect_headphones">Connect headphones</string>
     <string name="dolby_reset_all">Reset profiles</string>
     <string name="dolby_reset_all_message">This will reset all profiles to factory defaults.</string>
@@ -119,6 +119,15 @@
     <string name="band_tuner_decrement">−0.1 dB</string>
     <string name="band_tuner_reset">0 dB</string>
     <string name="band_tuner_increment">+0.1 dB</string>
+    <!-- Band modes (BandMode.displayNameRes) -->
+    <string name="band_mode_10">10 Bands</string>
+    <string name="band_mode_15">15 Bands</string>
+    <string name="band_mode_20">20 Bands</string>
+    <!-- Band mode / preset compatibility messages -->
+    <string name="eq_preset_band_mismatch">This %1$s preset cannot be edited in %2$s mode.</string>
+    <string name="eq_error_cannot_edit_preset">Cannot edit %1$s preset in %2$s mode. Switch to %1$s or select a different preset.</string>
+    <string name="eq_badge_preset_mode">%1$s · %2$s</string>
+    <string name="eq_error_invalid_state">Invalid state</string>
 
     <!-- Dolby intelligent EQ -->
     <string name="dolby_ieq">Intelligent equalizer</string>
@@ -152,6 +161,11 @@
     <string name="app_profiles_change">Change</string>
     <string name="app_profiles_auto_switch">Auto-switch profiles</string>
     <string name="app_profiles_show_toasts">Show toasts</string>
+    <string name="app_profiles_toast_reset">Profile reset to default</string>
+    <string name="app_profiles_toast_set">Profile set to: %1$s</string>
+    <string name="app_profiles_toast_removed">Profile removed</string>
+    <string name="app_profiles_toast_cleared">All app profiles cleared</string>
+    <string name="app_profiles_toast_switched">Dolby: %1$s (%2$s)</string>
 
     <!-- Preset Import/Export -->
     <string name="preset_import_export">Import/Export Presets</string>
@@ -166,6 +180,23 @@
     <string name="preset_import_success">Preset imported successfully</string>
     <string name="preset_export_failed">Export failed</string>
     <string name="preset_import_failed">Import failed</string>
+    <string name="preset_imported_named">Preset \'%1$s\' imported! (%2$s)</string>
+    <string name="preset_imported_clipboard">Preset imported from clipboard! (%1$s)</string>
+    <string name="preset_share_subject">Dolby Preset: %1$s (%2$s)</string>
+    <string name="preset_share_text">Check out this custom Dolby %1$s audio preset!</string>
+    <string name="preset_deleted">Preset \'%1$s\' deleted</string>
+    <string name="preset_copied_clipboard">Preset copied to clipboard!</string>
+    <string name="preset_copy_failed">Copy failed: %1$s</string>
+    <string name="preset_share_failed">Share failed: %1$s</string>
+    <string name="preset_clipboard_import_failed">Clipboard import failed: %1$s</string>
+    <string name="preset_batch_export_failed">Batch export failed: %1$s</string>
+    <string name="preset_batch_import_failed">Batch import failed: %1$s</string>
+    <string name="preset_batch_import_result">Imported %1$d of %2$d presets</string>
+    <string name="preset_error_version_unsupported">Preset version not supported</string>
+    <string name="preset_error_name_empty">Preset name cannot be empty</string>
+    <string name="preset_error_open_write">Cannot open file for writing</string>
+    <string name="preset_error_open_read">Cannot open file</string>
+    <string name="preset_error_no_clipboard_data">No data in clipboard</string>
 
     <!-- Notification Access -->
     <string name="notification_access_required">Notification Access Required</string>
@@ -215,6 +246,8 @@
     <string name="dolby_autoeq_selected">Selected profile</string>
     <string name="dolby_autoeq_no_results">No matching headphone profiles found</string>
     <string name="dolby_autoeq_results_count">%1$d profiles</string>
+    <string name="dolby_autoeq_load_failed">Failed to load AutoEQ profiles</string>
+    <string name="dolby_autoeq_download_failed">Failed to download profile for %1$s</string>
 
     <!-- Expressive UI Additions -->
     <string name="dolby_output_speaker">Speaker</string>
@@ -239,4 +272,16 @@
     <string name="import_export_subtitle">Back up, share, or restore custom EQ presets</string>
     <string name="import_export_empty_title">No custom presets yet</string>
     <string name="import_export_empty_desc">Save an EQ curve in the Equalizer or import a preset file to manage it here.</string>
+
+    <!-- Credits dialog -->
+    <string name="credits_title">Credits &amp; Contributors</string>
+    <string name="credits_thanks">Thank you to all contributors who made this project possible!</string>
+    <string name="credits_view_github">View on GitHub</string>
+    <string name="credits_main_contributors">Main Contributors</string>
+    <string name="credits_translation_contributors">Translation Contributors</string>
+    <string name="credits_missing_language">Missing your language?</string>
+    <string name="credits_missing_language_desc">Help us make Lunaris Dolby better in your language! Submit or update translations on GitHub.</string>
+    <string name="credits_submit_pr">Submit a Pull Request</string>
+    <string name="credits_other_contributors">And all other contributors</string>
+    <string name="credits_check_repo">Check the GitHub repository for the complete list</string>
 </resources>
