@@ -548,7 +548,9 @@ private fun EqualizerViewModeSwitcher(
     val scope = rememberCoroutineScope()
 
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 15.dp),
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
