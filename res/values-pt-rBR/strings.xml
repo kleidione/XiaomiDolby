@@ -126,7 +126,6 @@
     <!-- Band mode / preset compatibility messages -->
     <string name="eq_preset_band_mismatch">Esta predefinição de %1$s não pode ser editada no modo %2$s.</string>
     <string name="eq_error_cannot_edit_preset">Não é possível editar a predefinição de %1$s no modo %2$s. Mude para %1$s ou selecione outra predefinição.</string>
-    <string name="eq_badge_preset_mode">%1$s · %2$s</string>
     <string name="eq_error_invalid_state">Estado inválido</string>
 
     <!-- Dolby intelligent EQ -->

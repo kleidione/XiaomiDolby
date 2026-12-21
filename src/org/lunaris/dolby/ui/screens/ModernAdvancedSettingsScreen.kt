@@ -176,8 +176,6 @@ private fun ModernAdvancedSettingsContent(
             DolbyPageHeading(
                 title = stringResource(R.string.dolby_category_adv_settings),
                 subtitle = stringResource(R.string.dolby_advanced_summary),
-                badgeText = contextBadge,
-                badgeIcon = outputIcon,
             )
         }
 

@@ -385,12 +385,6 @@ private fun ModernEqualizerContent(
         DolbyPageHeading(
             title = stringResource(R.string.dolby_preset),
             subtitle = stringResource(R.string.dolby_equalizer_summary),
-            badgeText = stringResource(
-                R.string.eq_badge_preset_mode,
-                state.currentPreset.name,
-                stringResource(state.bandMode.displayNameRes)
-            ),
-            badgeIcon = Icons.Rounded.GraphicEq,
         )
 
         ModernSettingsCard(

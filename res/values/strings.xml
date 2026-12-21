@@ -126,7 +126,6 @@
     <!-- Band mode / preset compatibility messages -->
     <string name="eq_preset_band_mismatch">This %1$s preset cannot be edited in %2$s mode.</string>
     <string name="eq_error_cannot_edit_preset">Cannot edit %1$s preset in %2$s mode. Switch to %1$s or select a different preset.</string>
-    <string name="eq_badge_preset_mode">%1$s · %2$s</string>
     <string name="eq_error_invalid_state">Invalid state</string>
 
     <!-- Dolby intelligent EQ -->
