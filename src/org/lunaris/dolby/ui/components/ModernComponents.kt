@@ -639,6 +639,7 @@ fun ModernSettingsCard(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     trailing: (@Composable () -> Unit)? = null,
+    headerInset: Dp = 0.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -650,14 +651,15 @@ fun ModernSettingsCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
+            val headerIconSize = if (headerInset > 0.dp) 40.dp else 42.dp
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(bottom = if (subtitle != null) 14.dp else 16.dp)
+                    .padding(start = headerInset, bottom = if (subtitle != null) 14.dp else 16.dp)
             ) {
                 Surface(
-                    modifier = Modifier.size(42.dp),
+                    modifier = Modifier.size(headerIconSize),
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {

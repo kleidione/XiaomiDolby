@@ -185,6 +185,7 @@ private fun ModernAdvancedSettingsContent(
             item {
                 ModernSettingsCard(
                     title = stringResource(R.string.dolby_category_settings),
+                    headerInset = 13.dp,
                     icon = Icons.Rounded.Tune
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -319,6 +320,7 @@ private fun ModernAdvancedSettingsContent(
             item {
                 ModernSettingsCard(
                     title = stringResource(R.string.dolby_volume_leveler),
+                    headerInset = 13.dp,
                     icon = Icons.Rounded.VolumeDown
                 ) {
                     ModernSettingSwitch(
