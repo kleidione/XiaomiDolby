@@ -196,22 +196,31 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     }
 
     fun getDolbyEnabled(): Boolean {
+        val savedEnabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
         if (shouldBypassDolbyProcessing()) {
-            return defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+            return savedEnabled
         }
 
         return try {
-            dolbyEffect.dsOn
+            checkEffect()
+            val hwEnabled = dolbyEffect.dsOn
+            if (savedEnabled && !hwEnabled) {
+                DolbyConstants.dlog(TAG, "Re-syncing Dolby enable state after profile/effect change")
+                dolbyEffect.dsOn = true
+                true
+            } else {
+                hwEnabled
+            }
         } catch (e: Exception) {
             DolbyConstants.dlog(TAG, "Error getting Dolby enabled state: ${e.message}")
-            false
+            savedEnabled
         }
     }
 
     fun setDolbyEnabled(enabled: Boolean) {
         if (isReleased) return
 
-        defaultPrefs.edit().putBoolean(DolbyConstants.PREF_ENABLE, enabled).apply()
+        defaultPrefs.edit().putBoolean(DolbyConstants.PREF_ENABLE, enabled).commit()
 
         try {
             checkEffect()
@@ -242,23 +251,29 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
     fun setCurrentProfile(profile: Int) {
         if (isReleased) return
 
-        defaultPrefs.edit().putString(DolbyConstants.PREF_PROFILE, profile.toString()).apply()
-        _currentProfile.value = profile
+        defaultPrefs.edit().putString(DolbyConstants.PREF_PROFILE, profile.toString()).commit()
 
         if (shouldBypassDolbyProcessing()) {
+            _currentProfile.value = profile
             DolbyConstants.dlog(TAG, "Profile $profile saved and deferred until communication bypass ends")
             return
         }
 
         try {
+            val savedEnabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
             checkEffect()
             dolbyEffect.profile = profile
             if (!verifyProfileSaved(profile)) {
                 DolbyConstants.dlog(TAG, "WARNING: Profile may not have been saved correctly!")
             }
             restoreProfilePreset(profile)
-            DolbyConstants.dlog(TAG, "Profile set to: $profile")
+            if (savedEnabled) {
+                dolbyEffect.dsOn = true
+            }
+            _currentProfile.value = profile
+            DolbyConstants.dlog(TAG, "Profile set to: $profile (enabled=$savedEnabled)")
         } catch (e: Exception) {
+            _currentProfile.value = profile
             DolbyConstants.dlog(TAG, "Error setting current profile: ${e.message}")
         }
     }
