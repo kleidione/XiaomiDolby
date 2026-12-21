@@ -478,13 +478,13 @@ fun DolbyMainCard(
                         onEnabledChange(it)
                     },
                 )
-                .padding(24.dp),
+                .padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(18.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Surface(
                     shape = if (enabled) {
@@ -510,7 +510,7 @@ fun DolbyMainCard(
                 AnimatedWaveformBanner(
                     modifier = Modifier
                         .weight(1f)
-                        .height(64.dp),
+                        .height(58.dp),
                     barColor = waveBarColor,
                     accentColor = waveAccentColor,
                     barCount = 28,
