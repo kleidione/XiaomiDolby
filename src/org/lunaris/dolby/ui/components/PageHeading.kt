@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -133,7 +135,10 @@ fun DolbyTopAppBar(
             }
         },
         navigationIcon = navigationIcon,
-        actions = actions,
+        actions = {
+            actions()
+            Spacer(Modifier.width(8.dp))
+        },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = containerColor,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,

@@ -120,7 +120,7 @@ fun AppProfileScreen(
                 navigationIcon = {
                     FilledTonalIconButton(
                         onClick = { navController.navigateUp() },
-                        modifier = Modifier.padding(start = 8.dp),
+                        modifier = Modifier.padding(start = 12.dp),
                         colors = IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                             contentColor = MaterialTheme.colorScheme.onSurface
