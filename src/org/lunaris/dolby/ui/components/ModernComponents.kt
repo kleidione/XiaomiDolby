@@ -478,7 +478,7 @@ fun DolbyMainCard(
                         onEnabledChange(it)
                     },
                 )
-                .padding(18.dp),
+                .padding(start = 16.dp, top = 18.dp, end = 18.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Row(
@@ -798,9 +798,9 @@ fun ModernSettingSwitch(
                         onCheckedChange(it)
                     },
                 )
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(start = 14.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = if (subtitle.isNotEmpty()) Alignment.Top else Alignment.CenterVertically
         ) {
             Row(
                 modifier = Modifier.weight(1f),
@@ -859,13 +859,15 @@ fun ModernSettingSwitch(
                         Text(
                             text = subtitle,
                             style = MaterialTheme.typography.bodySmall,
-                            color = subtitleColor
+                            color = subtitleColor,
+                            modifier = Modifier.padding(start = 1.dp)
                         )
                     }
                 }
             }
 
             Switch(
+                modifier = Modifier.padding(top = if (subtitle.isNotEmpty()) 6.dp else 0.dp),
                 checked = checked,
                 enabled = enabled,
                 onCheckedChange = null,

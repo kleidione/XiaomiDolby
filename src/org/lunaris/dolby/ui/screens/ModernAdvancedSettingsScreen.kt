@@ -183,7 +183,7 @@ private fun ModernAdvancedSettingsContent(
             item {
                 ModernSettingsCard(
                     title = stringResource(R.string.dolby_category_settings),
-                    headerInset = 13.dp,
+                    headerInset = 14.dp,
                     icon = Icons.Rounded.Tune
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -318,7 +318,7 @@ private fun ModernAdvancedSettingsContent(
             item {
                 ModernSettingsCard(
                     title = stringResource(R.string.dolby_volume_leveler),
-                    headerInset = 13.dp,
+                    headerInset = 14.dp,
                     icon = Icons.Rounded.VolumeDown
                 ) {
                     ModernSettingSwitch(
@@ -335,6 +335,7 @@ private fun ModernAdvancedSettingsContent(
                 item {
                     ModernSettingsCard(
                         title = stringResource(R.string.dolby_surround_virtualizer),
+                        headerInset = 14.dp,
                         icon = Icons.Rounded.SurroundSound
                     ) {
                         if (state.isOnSpeaker) {
@@ -379,6 +380,7 @@ private fun ModernAdvancedSettingsContent(
                 item {
                     ModernSettingsCard(
                         title = stringResource(R.string.dolby_dialogue_enhancer),
+                        headerInset = 14.dp,
                         icon = Icons.Rounded.RecordVoiceOver
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

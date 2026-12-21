@@ -105,7 +105,7 @@ fun AppProfileSettingsCard(
 
     ModernSettingsCard(
         title = stringResource(R.string.app_profiles_title),
-        headerInset = 13.dp,
+        headerInset = 14.dp,
         subtitle = stringResource(R.string.app_profiles_desc),
         icon = Icons.Rounded.Apps,
         modifier = modifier

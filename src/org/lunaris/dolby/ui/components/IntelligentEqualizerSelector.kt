@@ -89,6 +89,7 @@ fun ModernIeqSelector(
 
     ModernSettingsCard(
         title = stringResource(R.string.dolby_ieq),
+        headerInset = 14.dp,
         icon = Icons.Rounded.AutoGraph,
         modifier = modifier,
     ) {
