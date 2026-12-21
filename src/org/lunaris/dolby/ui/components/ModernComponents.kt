@@ -804,11 +804,12 @@ fun ModernSettingSwitch(
         ) {
             Row(
                 modifier = Modifier.weight(1f),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = if (subtitle.isNotEmpty()) Alignment.Top else Alignment.CenterVertically
             ) {
                 icon?.let {
                     Surface(
                         modifier = Modifier
+                            .padding(top = if (subtitle.isNotEmpty()) 2.dp else 0.dp)
                             .size(40.dp)
                             .graphicsLayer {
                                 scaleX = iconScale
