@@ -76,9 +76,7 @@ fun FloatingNavToolbar(
     val selectedIndex = routes.indexOf(currentRoute).coerceAtLeast(0)
 
     Surface(
-        modifier = modifier
-            .widthIn(max = 440.dp)
-            .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
+        modifier = modifier.widthIn(max = 440.dp),
         shape = RoundedCornerShape(34.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
@@ -87,6 +85,7 @@ fun FloatingNavToolbar(
     ) {
         Row(
             modifier = Modifier
+                .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())
                 .padding(6.dp)
                 .selectableGroup(),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
