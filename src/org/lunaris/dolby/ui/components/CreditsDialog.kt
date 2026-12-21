@@ -160,6 +160,12 @@ fun CreditsDialog(
             githubUsername = "pabloescobar-reborn",
             contribution = "AutoEQ headphone correction profiles",
             isHighlighted = true
+        ),
+        Contributor(
+            name = "Kleidione Freitas",
+            githubUsername = "kleidione",
+            contribution = "UI alignment fixes & localization",
+            isHighlighted = true
         )
     )
 
