@@ -389,7 +389,7 @@ private fun ModernEqualizerContent(
 
         ModernSettingsCard(
             title = stringResource(R.string.dolby_geq_preset),
-            headerInset = 14.dp,
+            headerInset = 12.dp,
             icon = Icons.Rounded.LibraryMusic,
         ) {
             ModernPresetSelector(
@@ -877,7 +877,7 @@ private fun BandTunerCard(
     ModernSettingsCard(
         title = stringResource(R.string.band_tuner),
         subtitle = stringResource(R.string.band_tuner_desc),
-        headerInset = 14.dp,
+        headerInset = 12.dp,
         icon = Icons.Rounded.GraphicEq,
         modifier = modifier
     ) {
@@ -1189,7 +1189,7 @@ private fun BandModeSelector(
     ModernSettingsCard(
         title = stringResource(R.string.band_configuration),
         subtitle = stringResource(R.string.choose_equalizer_precision),
-        headerInset = 14.dp,
+        headerInset = 12.dp,
         icon = Icons.Rounded.Tune,
         modifier = modifier
     ) {

@@ -95,7 +95,7 @@ fun ProfileSelector(
 
     ModernSettingsCard(
         title = stringResource(R.string.dolby_profile_title),
-        headerInset = 10.dp,
+        headerInset = 12.dp,
         icon = Icons.Rounded.Headphones,
         modifier = modifier,
     ) {

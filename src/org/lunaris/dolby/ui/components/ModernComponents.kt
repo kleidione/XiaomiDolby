@@ -478,7 +478,7 @@ fun DolbyMainCard(
                         onEnabledChange(it)
                     },
                 )
-                .padding(start = 16.dp, top = 18.dp, end = 18.dp, bottom = 18.dp),
+                .padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Row(
