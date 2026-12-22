@@ -1006,14 +1006,14 @@ private fun BandTunerCard(
                     },
                     enabled = enabled,
                     valueRange = -15f..15f,
-                    steps = 299,
+                    steps = 29,
                     modifier = Modifier.fillMaxWidth(),
                     colors = SliderDefaults.colors(
                         thumbColor = MaterialTheme.colorScheme.primary,
                         activeTrackColor = MaterialTheme.colorScheme.primary,
-                        activeTickColor = MaterialTheme.colorScheme.onPrimary,
+                        activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.7f),
                         inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                        inactiveTickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
                         disabledThumbColor = MaterialTheme.colorScheme.outline,
                         disabledActiveTrackColor = MaterialTheme.colorScheme.outline,
                         disabledInactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest
