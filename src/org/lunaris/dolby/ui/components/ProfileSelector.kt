@@ -38,7 +38,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material.icons.rounded.Favorite
@@ -108,7 +108,7 @@ fun ProfileSelector(
             options.firstOrNull { it.first == 0 }?.let { (value, name) ->
                 ProfileTile(
                     title = name,
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = ImageVector.vectorResource(R.drawable.ic_profile_dynamic),
                     selected = currentProfile == value,
                     onClick = { selectProfile(value) },
                     modifier = Modifier.fillMaxWidth(),
@@ -151,8 +151,9 @@ fun ProfileSelector(
     }
 }
 
+@Composable
 fun profileIconFor(profileValue: Int): ImageVector = when (profileValue) {
-    0 -> Icons.Rounded.AutoAwesome
+    0 -> ImageVector.vectorResource(R.drawable.ic_profile_dynamic)
     1 -> Icons.Rounded.Movie
     2 -> Icons.Rounded.MusicNote
     3 -> Icons.Rounded.SportsEsports

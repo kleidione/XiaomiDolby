@@ -58,7 +58,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -202,7 +204,7 @@ private fun ModernAdvancedSettingsContent(
                                         viewModel.setBassLevel(0)
                                     }
                                 },
-                                icon = Icons.Rounded.MusicNote
+                                icon = ImageVector.vectorResource(R.drawable.ic_bass_curve)
                             )
 
                             AnimatedVisibility(
@@ -222,7 +224,7 @@ private fun ModernAdvancedSettingsContent(
                                         entries = R.array.dolby_bass_curve_entries,
                                         values = R.array.dolby_bass_curve_values,
                                         onValueChange = { viewModel.setBassCurve(it) },
-                                        icon = Icons.Rounded.Equalizer
+                                        icon = ImageVector.vectorResource(R.drawable.ic_enhancer_bass)
                                     )
                                     ModernSettingSlider(
                                         title = stringResource(R.string.dolby_bass_level),
@@ -251,7 +253,7 @@ private fun ModernAdvancedSettingsContent(
                                         viewModel.setMidLevel(0)
                                     }
                                 },
-                                icon = Icons.Rounded.VolumeUp
+                                icon = ImageVector.vectorResource(R.drawable.ic_enhancer_mid)
                             )
 
                             AnimatedVisibility(
@@ -289,7 +291,7 @@ private fun ModernAdvancedSettingsContent(
                                         viewModel.setTrebleLevel(0)
                                     }
                                 },
-                                icon = Icons.Rounded.GraphicEq
+                                icon = ImageVector.vectorResource(R.drawable.ic_enhancer_treble)
                             )
 
                             AnimatedVisibility(
@@ -326,7 +328,7 @@ private fun ModernAdvancedSettingsContent(
                         subtitle = stringResource(R.string.dolby_volume_leveler_summary),
                         checked = state.settings.volumeLevelerEnabled,
                         onCheckedChange = { viewModel.setVolumeLeveler(it) },
-                        icon = Icons.Rounded.BarChart
+                        icon = ImageVector.vectorResource(R.drawable.ic_volume_leveler)
                     )
                 }
             }
