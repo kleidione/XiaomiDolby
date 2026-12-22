@@ -27,6 +27,13 @@ class DolbyAudioEffect(priority: Int, audioSession: Int) : AudioEffect(
             setIntParam(EFFECT_PARAM_ENABLE, if (value) 1 else 0)
         }
 
+    fun forceReenable() {
+        DolbyConstants.dlog(TAG, "forceReenable() called")
+        runCatching { setEnabled(true) }
+        setBypass(false)
+        setIntParam(EFFECT_PARAM_ENABLE, 1)
+    }
+
     var profile: Int
         get() = getIntParam(EFFECT_PARAM_PROFILE)
         set(value) {

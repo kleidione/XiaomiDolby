@@ -179,6 +179,35 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         }
     }
 
+    fun recoverFromDeepSleep() {
+        if (isReleased) return
+        val savedEnabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+        if (!savedEnabled || shouldBypassDolbyProcessing()) return
+
+        val needsRecovery = try {
+            !dolbyEffect.hasControl() || !dolbyEffect.enabled || !dolbyEffect.dsOn
+        } catch (e: Exception) {
+            DolbyConstants.dlog(TAG, "HAL check failed after sleep, forcing recreation: ${e.message}")
+            true
+        }
+
+        if (needsRecovery) {
+            DolbyConstants.dlog(TAG, "Recovering Dolby HAL state after sleep/idle")
+            try {
+                dolbyEffect.release()
+                dolbyEffect = createDolbyEffect()
+                dolbyEffect.forceReenable()
+                val savedProfile = readSavedProfile() ?: 0
+                dolbyEffect.profile = savedProfile
+                restoreProfilePreset(savedProfile)
+                applyProfileSettings(savedProfile)
+                dolbyEffect.forceReenable()
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to recover Dolby after deep sleep: ${e.message}")
+            }
+        }
+    }
+
     private fun checkIsOnSpeaker(): Boolean {
         return try {
             val device = audioManager.getDevicesForAttributes(ATTRIBUTES_MEDIA)[0]
@@ -835,6 +864,14 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         try {
             checkEffect()
             dolbyEffect.resetProfileSpecificSettings(profile)
+            // Explicitly overwrite persisted HAL parameters in dax_sqlite3.db
+            // in case the vendor database became corrupted after deep sleep.
+            dolbyEffect.setDapParameter(DsParam.GEQ_BAND_GAINS, IntArray(20) { 0 }, profile)
+            dolbyEffect.setDapParameter(DsParam.IEQ_PRESET, 0, profile)
+            dolbyEffect.setDapParameter(DsParam.BASS_ENHANCER_ENABLE, false, profile)
+            dolbyEffect.setDapParameter(DsParam.DIALOGUE_ENHANCER_ENABLE, false, profile)
+            dolbyEffect.setDapParameter(DsParam.HEADPHONE_VIRTUALIZER, false, profile)
+            dolbyEffect.setDapParameter(DsParam.SPEAKER_VIRTUALIZER, false, profile)
             context.deleteSharedPreferences("profile_$profile")
         } catch (e: Exception) {
             DolbyConstants.dlog(TAG, "Error resetting profile: ${e.message}")
@@ -845,11 +882,16 @@ class DolbyRepository(private val context: Context) : AutoCloseable {
         if (isReleased) return
         
         try {
-            checkEffect()
+            val savedEnabled = defaultPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false)
+            dolbyEffect.release()
+            dolbyEffect = createDolbyEffect()
             context.resources.getStringArray(R.array.dolby_profile_values)
                 .map { it.toInt() }
                 .forEach { resetProfile(it) }
             setCurrentProfile(0)
+            if (savedEnabled) {
+                dolbyEffect.forceReenable()
+            }
         } catch (e: Exception) {
             DolbyConstants.dlog(TAG, "Error resetting all profiles: ${e.message}")
         }

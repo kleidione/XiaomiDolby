@@ -6,8 +6,10 @@
 package org.lunaris.dolby.service
 
 import android.app.Service
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.media.AudioAttributes
 import android.media.AudioDeviceCallback
@@ -111,6 +113,7 @@ class DolbyEffectService : Service() {
             if (getCurrentOutputDevice()?.id != previousActiveDevice?.id) {
                 handleDeviceChange()
             } else if (playbackStarted) {
+                repository.recoverFromDeepSleep()
                 repository.applySavedState()
             }
         }
@@ -134,10 +137,29 @@ class DolbyEffectService : Service() {
             restoreCurrentDeviceState()
         }
 
+        val screenFilter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        registerReceiver(screenStateReceiver, screenFilter, Context.RECEIVER_NOT_EXPORTED)
+
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, handler)
         audioManager.registerAudioPlaybackCallback(playbackCallback, handler)
         audioManager.addOnModeChangedListener(mainExecutor, modeChangedListener)
         Log.d(TAG, "Dolby effect service created")
+    }
+
+    private val screenStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (communicationBypassActive) return
+            when (intent?.action) {
+                Intent.ACTION_SCREEN_ON,
+                Intent.ACTION_USER_PRESENT -> {
+                    Log.d(TAG, "Screen woke up (${intent.action}), verifying Dolby HAL state")
+                    repository.recoverFromDeepSleep()
+                }
+            }
+        }
     }
 
     private fun enterCommunicationBypass() {
@@ -275,6 +297,7 @@ class DolbyEffectService : Service() {
             }
         }
 
+        runCatching { unregisterReceiver(screenStateReceiver) }
         audioManager.removeOnModeChangedListener(modeChangedListener)
         audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
         audioManager.unregisterAudioPlaybackCallback(playbackCallback)
