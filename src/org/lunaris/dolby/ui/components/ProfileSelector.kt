@@ -61,6 +61,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -96,7 +97,7 @@ fun ProfileSelector(
     ModernSettingsCard(
         title = stringResource(R.string.dolby_profile_title),
         headerInset = 12.dp,
-        icon = Icons.Rounded.Headphones,
+        painter = painterResource(R.drawable.ic_profile_selector),
         modifier = modifier,
     ) {
         Column(
