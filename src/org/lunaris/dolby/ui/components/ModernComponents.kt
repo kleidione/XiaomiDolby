@@ -714,7 +714,8 @@ fun ModernSettingSwitch(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     shape: Shape = MaterialTheme.shapes.large,
-    badgeText: String? = null
+    badgeText: String? = null,
+    startPadding: Dp = 14.dp
 ) {
     val haptic = rememberHapticFeedback()
     val scope = rememberCoroutineScope()
@@ -798,7 +799,7 @@ fun ModernSettingSwitch(
                         onCheckedChange(it)
                     },
                 )
-                .padding(start = 14.dp, end = 16.dp, top = 14.dp, bottom = 14.dp),
+                .padding(start = startPadding, end = 16.dp, top = 14.dp, bottom = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = if (subtitle.isNotEmpty()) Alignment.Top else Alignment.CenterVertically
         ) {

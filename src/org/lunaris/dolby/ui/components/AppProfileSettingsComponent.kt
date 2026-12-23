@@ -105,13 +105,14 @@ fun AppProfileSettingsCard(
 
     ModernSettingsCard(
         title = stringResource(R.string.app_profiles_title),
-        headerInset = 10.dp,
+        headerInset = 14.dp,
         subtitle = stringResource(R.string.app_profiles_desc),
         icon = Icons.Rounded.Apps,
         modifier = modifier
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ModernSettingSwitch(
+                startPadding = 18.dp,
                 title = stringResource(R.string.app_profiles_auto_switch),
                 subtitle = if (isDeviceStateMemoryEnabled) {
                     stringResource(R.string.device_state_memory_conflict_summary)
@@ -185,6 +186,7 @@ fun AppProfileSettingsCard(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     ModernSettingSwitch(
+                        startPadding = 18.dp,
                         title = stringResource(R.string.app_profiles_headphone_only),
                         subtitle = stringResource(R.string.app_profiles_headphone_only_description),
                         checked = headphoneOnlyMode,
@@ -197,6 +199,7 @@ fun AppProfileSettingsCard(
                     )
 
                     ModernSettingSwitch(
+                        startPadding = 18.dp,
                         title = stringResource(R.string.app_profiles_show_toasts),
                         subtitle = "",
                         checked = showToasts,
@@ -213,6 +216,7 @@ fun AppProfileSettingsCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             ModernSettingSwitch(
+                startPadding = 18.dp,
                 title = stringResource(R.string.device_state_memory_title),
                 subtitle = if (isEnabled) {
                     stringResource(R.string.app_profile_conflict_summary)
@@ -256,6 +260,7 @@ fun AppProfileSettingsCard(
                     contentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
+                Spacer(modifier = Modifier.width(8.dp))
                 Icon(
                     imageVector = Icons.Rounded.Apps,
                     contentDescription = null,
