@@ -479,7 +479,7 @@ fun DolbyMainCard(
                         onEnabledChange(it)
                     },
                 )
-                .padding(18.dp),
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             Row(
@@ -652,7 +652,7 @@ fun ModernSettingsCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
     ) {
-        Column(modifier = Modifier.padding(20.dp)) {
+        Column(modifier = Modifier.padding(18.dp)) {
             val headerIconSize = if (headerInset > 0.dp) 40.dp else 42.dp
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -827,7 +827,7 @@ fun ModernSettingSwitch(
                                 scaleX = iconScale
                                 scaleY = iconScale
                             },
-                        shape = RoundedCornerShape(13.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = iconContainerColor
                     ) {
                         Box(contentAlignment = Alignment.Center) {

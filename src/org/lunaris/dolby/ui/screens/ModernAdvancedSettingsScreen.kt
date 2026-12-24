@@ -26,21 +26,15 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Equalizer
-import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Speaker
 import androidx.compose.material.icons.rounded.SurroundSound
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VolumeDown
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -421,7 +415,7 @@ private fun ModernAdvancedSettingsContent(
                         contentColor = MaterialTheme.colorScheme.onSecondaryContainer
                     ) {
                         Row(
-                            modifier = Modifier.padding(start = 34.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
+                            modifier = Modifier.padding(start = 24.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
@@ -430,7 +424,7 @@ private fun ModernAdvancedSettingsContent(
                                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.size(22.dp)
                             )
-                            Spacer(modifier = Modifier.width(12.dp))
+                            Spacer(modifier = Modifier.width(16.dp))
                             Text(
                                 text = stringResource(R.string.dolby_adv_settings_footer),
                                 style = MaterialTheme.typography.bodyMedium,

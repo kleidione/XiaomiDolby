@@ -271,7 +271,7 @@ fun AppProfileSettingsCard(
                     text = stringResource(R.string.app_profiles_manage),
                     style = MaterialTheme.typography.labelLargeEmphasized
                 )
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(2.dp))
                 Icon(
                     imageVector = Icons.Rounded.ChevronRight,
                     contentDescription = null,

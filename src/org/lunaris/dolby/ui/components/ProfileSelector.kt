@@ -9,6 +9,8 @@
 
 package org.lunaris.dolby.ui.components
 
+import android.annotation.SuppressLint
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
@@ -42,7 +44,6 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Coffee
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.SportsEsports
@@ -117,6 +118,7 @@ fun ProfileSelector(
                 )
             }
 
+            @SuppressLint("UnusedBoxWithConstraintsScope")
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val readableWidth = maxWidth / LocalDensity.current.fontScale
                 val columns = when {
@@ -216,7 +218,7 @@ private fun ProfileTile(
     ) {
         if (subtitle != null) {
             Row(
-                modifier = Modifier.padding(start = 13.dp, end = 16.dp, top = 16.dp, bottom = 16.dp),
+                modifier = Modifier.padding(start = 14.dp, end = 16.dp, top = 16.dp, bottom = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -292,7 +294,7 @@ private fun ProfileIcon(icon: ImageVector, selected: Boolean) {
                 scaleX = iconScale
                 scaleY = iconScale
             },
-        shape = RoundedCornerShape(13.dp),
+        shape = RoundedCornerShape(14.dp),
         color = bgColor,
         contentColor = tintColor,
     ) {
